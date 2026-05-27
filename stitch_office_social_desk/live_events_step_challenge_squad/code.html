@@ -1,0 +1,274 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Sowaka - Squad Challenge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Shared Components JSON Logic applied via Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#666460",
+                    "secondary-fixed-dim": "#c9c6c1",
+                    "on-primary-container": "#fffdff",
+                    "on-error": "#ffffff",
+                    "on-background": "#251915",
+                    "inverse-primary": "#ffb59f",
+                    "secondary-fixed": "#e6e2dd",
+                    "outline": "#8c716a",
+                    "on-surface-variant": "#58423b",
+                    "tertiary-fixed": "#fddbd0",
+                    "surface-dim": "#ecd5cf",
+                    "error": "#ba1a1a",
+                    "tertiary": "#70584f",
+                    "secondary": "#605e5b",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#ffede8",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#291710",
+                    "inverse-surface": "#3b2d29",
+                    "primary-container": "#c84e27",
+                    "on-secondary-fixed": "#1c1c19",
+                    "surface-container": "#ffe9e4",
+                    "on-secondary-fixed-variant": "#484743",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fff8f6",
+                    "on-primary-fixed": "#3a0a00",
+                    "primary-fixed": "#ffdbd1",
+                    "surface": "#fff8f6",
+                    "on-tertiary-fixed-variant": "#584239",
+                    "on-tertiary-container": "#fffeff",
+                    "tertiary-fixed-dim": "#e0c0b4",
+                    "tertiary-container": "#8a7066",
+                    "surface-container-highest": "#f5ded7",
+                    "surface-container-low": "#fff1ed",
+                    "on-primary-fixed-variant": "#862300",
+                    "surface-container-high": "#fbe3dd",
+                    "primary-fixed-dim": "#ffb59f",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fff8f6",
+                    "outline-variant": "#e0c0b7",
+                    "on-surface": "#251915",
+                    "surface-variant": "#f5ded7",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "primary": "#a73610",
+                    "surface-tint": "#a93812",
+                    "secondary-container": "#e6e2dd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "gutter": "12px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "title-md": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-sm": ["Manrope"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      body {
+        background-color: #fff8f6;
+        color: #251915;
+      }
+      /* Hide scrollbar but keep functionality */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased select-none font-body-md text-body-md overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-sm h-16 flex items-center justify-between px-container-margin">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary active:scale-95 transition-transform" data-icon="menu">menu</span>
+<h1 class="font-display-lg text-headline-lg-mobile font-bold text-primary">Live</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary active:scale-95 transition-transform" data-icon="notifications">notifications</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-28 px-container-margin max-w-lg mx-auto min-h-screen">
+<!-- Segmented Control -->
+<div class="flex p-1 bg-surface-container-high rounded-full mb-8 shadow-sm">
+<button class="flex-1 py-2 text-center rounded-full text-on-surface-variant font-title-md text-body-md transition-all duration-300">
+                You
+            </button>
+<button class="flex-1 py-2 text-center rounded-full bg-surface-container-lowest text-primary shadow-sm font-bold font-title-md text-body-md transition-all duration-300">
+                Squad
+            </button>
+</div>
+<!-- Squad Total Card (Hero Elevation) -->
+<div class="bg-primary-container rounded-[32px] p-8 text-on-primary-container mb-8 shadow-[0_8px_24px_rgba(200,78,39,0.15)] relative overflow-hidden">
+<!-- Decorative atmospheric circles -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-8 -left-8 w-24 h-24 bg-primary/20 rounded-full blur-xl"></div>
+<div class="relative z-10 flex flex-col items-center">
+<p class="font-label-sm text-label-sm uppercase tracking-widest opacity-80 mb-2">Squad Total</p>
+<h2 class="font-display-lg text-[48px] leading-tight font-extrabold mb-1">42,500</h2>
+<p class="font-body-md text-body-md opacity-90">Steps Today</p>
+<div class="w-full h-1.5 bg-white/20 rounded-full mt-6 mb-2">
+<div class="h-full bg-white rounded-full transition-all duration-1000 ease-out" style="width: 72%;"></div>
+</div>
+<div class="flex justify-between w-full opacity-80 font-label-sm text-[10px]">
+<span class="">0</span>
+<span class="">Goal: 60k</span>
+</div>
+</div>
+</div>
+<!-- Squad Leaderboard Section -->
+<div class="space-y-4">
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">The Dream Team</h3>
+<span class="text-primary font-label-sm text-label-sm">Active Now</span>
+</div>
+<!-- List Item 1 -->
+<div class="flex items-center p-4 bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_rgba(45,27,20,0.08)] transition-transform active:scale-[0.98]">
+<div class="relative">
+<img alt="Sarah" class="w-14 h-14 rounded-full object-cover ring-4 ring-primary-container/10" data-alt="A professional woman with a warm smile, wearing modern office attire, captured in soft natural window lighting. The style is clean and minimalist with a shallow depth of field, using a palette of soft creams and warm browns that align with the professional warmth brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_cwy7s4euPE7e9F4HBbx7DJ3np_h3tl17Y1CtJ4c5OwAldBu4lyR0ThqoIaYq0O7OFgXQnmHN8wx6DGCXrUzfvRl8HXx-brVPcotJn_Bwolhi0XJUhGHkI4ELyqvjaxUDMFgqL_x56EmCky040ROK0O8tMC22KA9FxNMhZHh-c9dEAUMQ5CQozRkcWUcOhsyj0ccS41qwoPr2I-XtynHlCyNPAhQpvITB-mQ3gJ8tUt-AIyHXQYLPEW-kWSgJ5yMWQuFnZGmAHTuU">
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 border-surface-container-lowest rounded-full"></div>
+</div>
+<div class="ml-4 flex-1">
+<h4 class="font-title-md text-body-lg font-bold">Sarah Jenkins</h4>
+<p class="text-on-surface-variant font-body-md text-body-md">Sprinting since 8 AM</p>
+</div>
+<div class="text-right">
+<span class="block font-title-md text-body-lg text-primary font-bold">16,240</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Steps</span>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="flex items-center p-4 bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_rgba(45,27,20,0.08)] transition-transform active:scale-[0.98]">
+<div class="relative">
+<img alt="Marcus" class="w-14 h-14 rounded-full object-cover ring-4 ring-primary-container/10" data-alt="A friendly male professional in a cozy workspace setting, lit by warm ambient light. The photography is high-end and clean, mirroring an Airbnb aesthetic with organic textures and a welcoming, empathetic mood. Colors are grounded in earthy neutrals and soft rust tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAQssgBGqFnVJlZxHzoWBBaMd9fkuI5IgavbLByeHtGJp-fCFCWQRvcHosFN5lH_XmmXqE08NrU_hJjKllAIixCij8AcsVaqGqYoBXmlCy0itelsVpTqHyO1IYRk-KYhsEMWS-Ck8Y0-c6o27c5rBbdy3wWepjpcQtg46p4gNVGRBaL_klUUTAW7Rml0n_S1IAIbfIBfOILzLiRVEx7s6tn1roO8FvKuIn6JKj5Yjibl4EjwLsON1yyvMfbqcDkHmHSxadXvobukNp">
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 border-surface-container-lowest rounded-full"></div>
+</div>
+<div class="ml-4 flex-1">
+<h4 class="font-title-md text-body-lg font-bold">Marcus Chen</h4>
+<p class="text-on-surface-variant font-body-md text-body-md">Walk &amp; Talk mode</p>
+</div>
+<div class="text-right">
+<span class="block font-title-md text-body-lg text-primary font-bold">14,800</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Steps</span>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="flex items-center p-4 bg-surface-container-lowest rounded-2xl shadow-[0_4px_20px_rgba(45,27,20,0.08)] transition-transform active:scale-[0.98]">
+<div class="relative">
+<img alt="Lena" class="w-14 h-14 rounded-full object-cover ring-4 ring-primary-container/10" data-alt="A confident female designer standing in a bright, modern studio. The lighting is diffused and professional, creating a serene and focused atmosphere. The visual style uses a tactile modernism approach with soft edges and a color palette of rust and cream." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGNbsyP2KFZ1S0kUDOXAJRoplQPRr73bnf1ZSbiiBUDYm_-gDAEYsxaa_gr8orOyLE0-jWtnSGh2r1uzpYCWPusIOIeIIZgHLse7UlYYPDWKGe98m2I8yC8fp3RgPsNj55W_HsXRUT5xduAghC3ubCMcj-FlXnaSFCY5XJ0T-4uYv37MvCqM-zb7ThrYr9iPkrXbmAOP09oYh_HCBN4ijJr0w-cCrv6KDQ6YrGQz37IqtZ2Fzq3MPNwHqm9QETHUqKnCZeYiAuDMb_">
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-surface-container-highest border-2 border-surface-container-lowest rounded-full"></div>
+</div>
+<div class="ml-4 flex-1">
+<h4 class="font-title-md text-body-lg font-bold">Lena Rivera</h4>
+<p class="text-on-surface-variant font-body-md text-body-md">Just joined</p>
+</div>
+<div class="text-right">
+<span class="block font-title-md text-body-lg text-primary font-bold">11,460</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Steps</span>
+</div>
+</div>
+</div>
+<!-- Quick Interaction Button -->
+<div class="mt-8">
+<button class="w-full py-4 bg-secondary-container text-on-surface-variant rounded-2xl flex items-center justify-center gap-2 font-bold transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+                Nudge Squad
+            </button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-[0_-4px_20px_rgba(45,27,20,0.08)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors rounded-full px-4 py-1.5 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dynamic_feed">dynamic_feed</span>
+<span class="font-label-sm text-label-sm mt-0.5">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors rounded-full px-4 py-1.5 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="hail">hail</span>
+<span class="font-label-sm text-label-sm mt-0.5">Onboarding</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors rounded-full px-4 py-1.5 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm mt-0.5">Growth</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1.5 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="sensors" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<span class="font-label-sm text-label-sm mt-0.5">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors rounded-full px-4 py-1.5 active:scale-90" href="#"><span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span><span class="font-label-sm text-label-sm mt-0.5">My Desk</span></a>
+</nav>
+<!-- JavaScript for micro-interactions -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple tab switching simulation
+            const tabs = document.querySelectorAll('.flex.p-1.bg-surface-container-high button');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
+                        t.classList.add('text-on-surface-variant');
+                    });
+                    tab.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
+                    tab.classList.remove('text-on-surface-variant');
+                });
+            });
+
+            // Nudge button interaction
+            const nudgeBtn = document.querySelector('button.bg-secondary-container');
+            nudgeBtn.addEventListener('click', () => {
+                const originalText = nudgeBtn.innerHTML;
+                nudgeBtn.innerHTML = '<span class="material-symbols-outlined animate-bounce" data-icon="check_circle">check_circle</span> Nudged!';
+                nudgeBtn.classList.replace('bg-secondary-container', 'bg-green-100');
+                nudgeBtn.classList.add('text-green-700');
+                
+                setTimeout(() => {
+                    nudgeBtn.innerHTML = originalText;
+                    nudgeBtn.classList.replace('bg-green-100', 'bg-secondary-container');
+                    nudgeBtn.classList.remove('text-green-700');
+                }, 2000);
+            });
+        });
+    </script>
+
+
+</body></html>

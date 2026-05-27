@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sowaka — prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4EBE4; --panel:#FFFFFF; --ink:#251915; --muted:#7A6A62;
+    --clay:#B5462A; --clay-soft:#F3DED5; --hair:#E7DAD1; --bezel:#1B1714;
+    --disp:'Plus Jakarta Sans',system-ui,sans-serif; --sans:'Manrope',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--panel);border-bottom:1px solid var(--hair);flex-shrink:0}
+  .wm{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .wm b{color:var(--clay)}
+  .htag{font-size:12.5px;color:var(--muted);font-weight:600}
+  .layout{flex:1;display:flex;min-height:0}
+  .side{width:264px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--hair);overflow-y:auto;padding:18px 14px}
+  .grp{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700;margin:18px 10px 8px}
+  .grp:first-child{margin-top:4px}
+  .item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);transition:background .12s}
+  .item:hover{background:var(--bg)}
+  .item.on{background:var(--clay);color:#fff}
+  .item .ix{font-family:var(--disp);font-size:11px;font-weight:700;width:20px;text-align:center;opacity:.65}
+  .item.on .ix{opacity:.9}
+  .badge{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.5px;background:var(--clay-soft);color:var(--clay);padding:2px 7px;border-radius:20px}
+  .item.on .badge{background:rgba(255,255,255,.25);color:#fff}
+  .stage{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;overflow:auto}
+  .crumb{font-family:var(--disp);font-weight:700;font-size:16px;text-align:center}
+  .crumb small{display:block;font-family:var(--sans);font-weight:600;font-size:12.5px;color:var(--muted);margin-top:3px}
+  .phone{width:404px;background:var(--bezel);border-radius:48px;padding:13px;box-shadow:0 24px 50px -18px rgba(27,23,20,.5);flex-shrink:0}
+  .screenwrap{background:#fff;border-radius:36px;overflow:hidden;width:378px;height:760px;position:relative}
+  iframe{width:378px;height:760px;border:0;display:block}
+  .imgscreen{width:378px;height:760px;object-fit:cover;object-position:top;display:none}
+  .open{font-family:var(--sans);font-weight:700;font-size:13px;color:var(--clay);background:var(--clay-soft);border:none;padding:9px 16px;border-radius:24px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .note{font-size:11.5px;color:var(--muted);text-align:center;max-width:360px;line-height:1.5}
+  @media(max-width:880px){.side{width:210px}.phone{width:360px}.screenwrap,iframe,.imgscreen{width:334px;height:680px}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wm">sowak<b>a</b></div>
+    <div class="htag">Prototype · office social desk · <span id="count"></span> screens</div>
+  </header>
+  <div class="layout">
+    <nav class="side" id="side"></nav>
+    <main class="stage">
+      <div class="crumb" id="crumb"></div>
+      <div class="phone">
+        <div class="screenwrap">
+          <iframe id="frame" title="screen preview"></iframe>
+          <img id="imgframe" class="imgscreen" alt="screen design">
+        </div>
+      </div>
+      <a class="open" id="openbtn" target="_blank" rel="noopener">Open full-screen &#8599;</a>
+      <div class="note">Screens load fonts, styles and images from the web, so keep an internet connection while presenting.</div>
+    </main>
+  </div>
+<script>
+  const screens = [
+    {g:"Feed",        label:"Feed",                 sub:"the social home",                file:"scrollable_feed_with_updated_side_menu/code.html"},
+    {g:"Feed",        label:"Feed — variation",     sub:"alternate layout",               file:"scrollable_feed_variation/code.html"},
+    {g:"Broadcast",   label:"Announcements",        sub:"official comms",                 file:"announcements/code.html"},
+    {g:"Live & challenges", label:"Live — leaderboard", sub:"personal ranking",           file:"live_events_personal_ranking_leaderboard/code.html"},
+    {g:"Live & challenges", label:"Step challenge — squad", sub:"team challenge",         file:"live_events_step_challenge_squad/code.html"},
+    {g:"Live & challenges", label:"Growth & KRAs",  sub:"design (image)",                 file:"growth_dashboard_with_kras/screen.png", img:true},
+    {g:"Onboarding",  label:"Onboarding journey",   sub:"vertical timeline",              file:"vertical_onboarding_timeline/code.html"},
+    {g:"Onboarding",  label:"Welcome-kit checklist",sub:"design (image)",                 file:"welcome_kit_checklist/screen.png", img:true},
+    {g:"Onboarding",  label:"Company & org chart",  sub:"company overview",               file:"company_overview_with_org_chart_card/code.html"},
+    {g:"Your desk",   label:"Profile & trophies",   sub:"the personal desk",              file:"employee_profile_recognitions_trophy_desk/code.html"},
+    {g:"Your desk",   label:"Leave calendar",       sub:"apply & track",                  file:"refined_leave_calendar_with_actionable_focus/code.html"},
+    {g:"Other",       label:"Downloads",            sub:"portal page",                    file:"downloads/code.html"}
+  ];
+
+  const side=document.getElementById('side'), frame=document.getElementById('frame'),
+        img=document.getElementById('imgframe'), crumb=document.getElementById('crumb'),
+        openbtn=document.getElementById('openbtn');
+  document.getElementById('count').textContent=screens.length;
+
+  let lastGroup="";
+  screens.forEach((s,i)=>{
+    if(s.g!==lastGroup){const h=document.createElement('div');h.className='grp';h.textContent=s.g;side.appendChild(h);lastGroup=s.g;}
+    const el=document.createElement('div');
+    el.className='item';el.dataset.i=i;
+    el.innerHTML='<span class="ix">'+(i+1)+'</span><span>'+s.label+'</span>'+(s.img?'<span class="badge">IMG</span>':'');
+    el.addEventListener('click',()=>select(i));
+    side.appendChild(el);
+  });
+
+  function select(i){
+    const s=screens[i];
+    document.querySelectorAll('.item').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
+    crumb.innerHTML=s.label+'<small>'+s.sub+'</small>';
+    if(s.img){frame.style.display='none';img.style.display='block';img.src=s.file;}
+    else{img.style.display='none';frame.style.display='block';frame.src=s.file;}
+    openbtn.href=s.file;
+  }
+  select(0);
+</script>
+</body>
+</html>

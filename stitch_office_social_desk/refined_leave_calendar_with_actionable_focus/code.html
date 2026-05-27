@@ -1,0 +1,315 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Leave Calendar - Sowaka</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        @keyframes live-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(200, 78, 39, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(200, 78, 39, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(200, 78, 39, 0); }
+        }
+
+        .pulse-live {
+            animation: live-pulse 2s infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pulse-live {
+                animation: none;
+                border-width: 3px;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#fffdff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdbd1",
+                        "tertiary": "#70584f",
+                        "on-background": "#251915",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#8c716a",
+                        "on-secondary-container": "#666460",
+                        "on-surface": "#251915",
+                        "on-primary-fixed-variant": "#862300",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#ecd5cf",
+                        "tertiary-fixed-dim": "#e0c0b4",
+                        "surface-container-highest": "#f5ded7",
+                        "background": "#fff8f6",
+                        "on-primary-fixed": "#3a0a00",
+                        "inverse-surface": "#3b2d29",
+                        "error-container": "#ffdad6",
+                        "secondary": "#605e5b",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#e6e2dd",
+                        "on-surface-variant": "#58423b",
+                        "tertiary-fixed": "#fddbd0",
+                        "tertiary-container": "#8a7066",
+                        "primary-container": "#c84e27",
+                        "surface-container-high": "#fbe3dd",
+                        "surface-container": "#ffe9e4",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fff8f6",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#ffb59f",
+                        "on-secondary-fixed-variant": "#484743",
+                        "on-secondary-fixed": "#1c1c19",
+                        "on-tertiary-container": "#fffeff",
+                        "surface-tint": "#a93812",
+                        "primary": "#a73610",
+                        "inverse-on-surface": "#ffede8",
+                        "secondary-fixed": "#e6e2dd",
+                        "on-tertiary-fixed": "#291710",
+                        "secondary-fixed-dim": "#c9c6c1",
+                        "on-tertiary-fixed-variant": "#584239",
+                        "surface-variant": "#f5ded7",
+                        "primary-fixed-dim": "#ffb59f",
+                        "surface": "#fff8f6",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#e0c0b7",
+                        "surface-container-low": "#fff1ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "gutter": "12px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "container-margin": "20px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Manrope"],
+                        "title-md": ["Manrope"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl transition-opacity">
+<div class="flex justify-between items-center px-container-margin py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling woman with a warm and approachable expression, set against a soft, sun-drenched minimalist office background. The lighting is high-key and airy, reflecting a light-mode aesthetic. The color palette incorporates soft creams and muted earth tones, maintaining a sophisticated and connected professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBToNUuFlulEyi_oG9_CAKHjM3QHVhOoiQsnyxzEIV1OyrfbkaepL1pFLPZbdO9ApOhwAPxz9VKMhbBzOFQYKp85S6zBHYFbEJVA9Iwy7QB8hYOCd0g62-K6pWvSBfsZ7hHoyK7vuWuka2I-V49OBRsCDggGQQ5OWH3B5sBLRCeqX7wG7mnIdRDxt-IKYx_cUVXO-KhJa86WFonjNR7a6LL28WmU9j4w0oPSCPqvTKJT9WL7610b5cYUXOj8G2AJJtVlzxnTrUemDy0">
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">Leave Calendar</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-container-margin max-w-2xl mx-auto space-y-lg">
+<!-- Monthly Calendar Section -->
+<section class="bg-surface-container-lowest rounded-3xl p-lg shadow-[0_4px_20px_rgba(45,27,20,0.08)]">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-title-md text-title-md text-on-surface">September 2023</h2>
+<div class="flex gap-sm">
+<button class="p-sm rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-secondary">chevron_left</span>
+</button>
+<button class="p-sm rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-secondary">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-y-md text-center">
+<!-- Day Labels -->
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Mo</div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Tu</div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-widest">We</div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Th</div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Fr</div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Sa</div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Su</div>
+<!-- Calendar Grid -->
+<div class="h-10 flex flex-col items-center justify-center text-outline-variant">28</div>
+<div class="h-10 flex flex-col items-center justify-center text-outline-variant">29</div>
+<div class="h-10 flex flex-col items-center justify-center text-outline-variant">30</div>
+<div class="h-10 flex flex-col items-center justify-center text-outline-variant">31</div>
+<!-- Week 1 -->
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">
+                    1
+                    <span class="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-green-500" style="background-color: rgb(255, 87, 34);"></span>
+</button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all bg-surface-container text-outline-variant">
+                    2
+                </button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all bg-surface-container text-outline-variant">
+                    3
+                </button>
+<!-- Week 2 -->
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">
+                    4
+                    <span class="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-green-500" style="background-color: rgb(255, 87, 34);"></span>
+</button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">
+                    5
+                    <span class="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-green-500" style="background-color: rgb(255, 87, 34);"></span>
+</button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">
+    6
+    <span class="absolute bottom-1 w-1.5 h-1.5 rounded-full" style="background-color: #FF5722;"></span>
+</button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">
+                    7
+                    <span class="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-green-500" style="background-color: rgb(255, 87, 34);"></span>
+</button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">
+                    8
+                    <span class="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-green-500" style="background-color: rgb(255, 87, 34);"></span>
+</button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">
+                    9
+                </button>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all bg-surface-container text-outline-variant">
+                    10
+                </button>
+<!-- Rest of the days -->
+<div class="h-10 flex items-center justify-center font-bold text-on-surface rounded-xl border-2 border-primary-container bg-primary-container/10 pulse-live">11</div>
+<div class="h-10 flex items-center justify-center font-medium">12</div>
+<button class="h-10 relative flex flex-col items-center justify-center font-medium hover:bg-surface-container rounded-xl transition-all">13
+    <span class="absolute bottom-1 w-1.5 h-1.5 rounded-full" style="background-color: #FF5722;"></span></button>
+<div class="h-10 flex items-center justify-center font-medium">14</div>
+<div class="h-10 flex items-center justify-center font-medium">15</div>
+<div class="h-10 flex items-center justify-center font-medium bg-surface-container text-outline-variant">16</div>
+<div class="h-10 flex items-center justify-center font-medium bg-surface-container text-outline-variant">17</div>
+<div class="h-10 flex items-center justify-center font-medium">18</div>
+<div class="h-10 flex items-center justify-center font-medium">19</div>
+<div class="h-10 flex items-center justify-center font-medium text-outline-variant bg-surface-container/50 rounded-xl" title="Holiday">20</div>
+<div class="h-10 flex items-center justify-center font-medium">21</div>
+<div class="h-10 flex items-center justify-center font-medium">22</div>
+<div class="h-10 flex items-center justify-center font-medium">23</div>
+<div class="h-10 flex items-center justify-center font-medium bg-surface-container text-outline-variant">24</div></div>
+<div class="mt-lg pt-md border-t border-outline-variant/30 grid grid-cols-3 gap-y-sm text-label-sm"><div class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-green-500"></span><span class="text-on-surface-variant">Present</span></div><div class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-primary-container"></span><span class="text-on-surface-variant">Leaves</span></div><div class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-outline-variant"></span><span class="text-on-surface-variant">Holiday</span></div><div class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full" style="background-color: #FF5722;"></span><span class="text-on-surface-variant">Unmarked</span></div></div></section><section class="bg-surface-container-low text-on-surface rounded-3xl p-lg border border-outline-variant">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-title-md text-title-md">Leave Balance</h2>
+</div>
+<div class="grid grid-cols-3 gap-sm">
+<div class="bg-surface-container p-md rounded-2xl text-center border border-outline-variant/10">
+<p class="text-display-lg font-bold leading-none mb-xs text-primary">12</p>
+<p class="text-label-sm text-on-surface-variant">Annual</p>
+</div>
+<div class="bg-surface-container p-md rounded-2xl text-center border border-outline-variant/10">
+<p class="text-display-lg font-bold leading-none mb-xs text-primary">05</p>
+<p class="text-label-sm text-on-surface-variant">Sick</p>
+</div>
+<div class="bg-surface-container p-md rounded-2xl text-center border border-outline-variant/10">
+<p class="text-display-lg font-bold leading-none mb-xs text-primary">08</p>
+<p class="text-label-sm text-on-surface-variant">Casual</p>
+</div>
+</div>
+<div class="mt-md">
+    <button class="w-full flex items-center justify-center gap-sm bg-surface-container-highest text-primary font-bold py-sm rounded-xl border border-primary/20 hover:bg-primary-fixed transition-colors active:scale-95 duration-200">
+        <span class="material-symbols-outlined">download</span>
+        <span class="text-label-sm uppercase tracking-wide">Download Leave Calendar</span>
+    </button>
+</div></section>
+<!-- Attendance Actions -->
+<section class="opacity-100 transition-all duration-500" id="actions-panel">
+<div class="flex flex-col gap-md">
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-wider px-sm">Leave Actions</h3>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-sm text-white font-bold py-lg rounded-2xl shadow-[0_8px_24px_rgba(200,78,39,0.15)] hover:opacity-90 transition-all active:scale-95" style="background-color: #FF5722;">
+<span class="material-symbols-outlined">edit_calendar</span>
+                        Regularize
+                    </button>
+<button class="flex items-center justify-center gap-sm text-white font-bold py-lg rounded-2xl shadow-[0_8px_24px_rgba(200,78,39,0.15)] hover:opacity-90 transition-all active:scale-95" style="background-color: #FF5722;">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">beach_access</span>
+                        Apply Leave
+                    </button>
+</div>
+</div>
+</section>
+<!-- Leave Policy Section -->
+<section class="bg-surface-container-low rounded-3xl p-lg space-y-md border border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">info</span>
+<h2 class="font-title-md text-title-md text-on-surface">Leave Policy</h2>
+</div>
+
+<div class="flex gap-sm mt-md">
+<button class="flex-1 bg-primary text-white py-sm rounded-lg font-semibold text-label-sm flex items-center justify-center gap-xs hover:opacity-90">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+        View Document
+    </button>
+<button class="bg-surface-container-highest text-on-surface-variant px-md py-sm rounded-lg font-semibold text-label-sm flex items-center justify-center gap-xs hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+        Download PDF
+    </button>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(45,27,20,0.08)]">
+<div class="flex justify-around items-center px-sm pb-lg pt-md"><a class="flex flex-col items-center justify-center text-secondary hover:text-primary-container transition-colors active:scale-90 duration-150" href="#"><span class="material-symbols-outlined">dynamic_feed</span><span class="font-label-sm text-label-sm">Feed</span></a><a class="flex flex-col items-center justify-center text-secondary hover:text-primary-container transition-colors active:scale-90 duration-150" href="#"><span class="material-symbols-outlined">hail</span><span class="font-label-sm text-label-sm">Onboarding</span></a><a class="flex flex-col items-center justify-center text-secondary hover:text-primary-container transition-colors active:scale-90 duration-150" href="#"><span class="material-symbols-outlined">trending_up</span><span class="font-label-sm text-label-sm">Growth</span></a><a class="flex flex-col items-center justify-center text-secondary hover:text-primary-container transition-colors active:scale-90 duration-150" href="#"><span class="material-symbols-outlined">sensors</span><span class="font-label-sm text-label-sm">Live</span></a><a class="flex flex-col items-center justify-center text-primary font-bold transition-colors active:scale-90 duration-150" href="#"><span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">calendar_today</span><span class="font-label-sm text-label-sm">My Desk</span></a></div>
+</nav>
+<script>
+        // Simple micro-interaction for the calendar "absent" day
+        const currentDay = document.querySelector('.pulse-live');
+        const actionsPanel = document.getElementById('actions-panel');
+        
+        if (currentDay) {
+            currentDay.addEventListener('click', () => {
+                // Subtle interaction
+                currentDay.classList.add('scale-95');
+                setTimeout(() => currentDay.classList.remove('scale-95'), 200);
+                
+                // Highlight action panel
+                actionsPanel.classList.add('ring-2', 'ring-primary-container/20', 'rounded-2xl', 'p-2', 'bg-surface-container-low');
+                setTimeout(() => {
+                    actionsPanel.classList.remove('ring-2', 'ring-primary-container/20', 'rounded-2xl', 'p-2', 'bg-surface-container-low');
+                }, 1500);
+            });
+        }
+    </script>
+
+
+</body></html>

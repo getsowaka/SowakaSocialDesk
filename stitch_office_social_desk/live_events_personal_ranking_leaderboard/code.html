@@ -1,0 +1,273 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Sowaka Live</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fff8f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .step-progress-ring {
+            transition: stroke-dashoffset 0.5s ease-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#666460",
+                        "secondary-fixed-dim": "#c9c6c1",
+                        "on-primary-container": "#fffdff",
+                        "on-error": "#ffffff",
+                        "on-background": "#251915",
+                        "inverse-primary": "#ffb59f",
+                        "secondary-fixed": "#e6e2dd",
+                        "outline": "#8c716a",
+                        "on-surface-variant": "#58423b",
+                        "tertiary-fixed": "#fddbd0",
+                        "surface-dim": "#ecd5cf",
+                        "error": "#ba1a1a",
+                        "tertiary": "#70584f",
+                        "secondary": "#605e5b",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#ffede8",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#291710",
+                        "inverse-surface": "#3b2d29",
+                        "primary-container": "#c84e27",
+                        "on-secondary-fixed": "#1c1c19",
+                        "surface-container": "#ffe9e4",
+                        "on-secondary-fixed-variant": "#484743",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fff8f6",
+                        "on-primary-fixed": "#3a0a00",
+                        "primary-fixed": "#ffdbd1",
+                        "surface": "#fff8f6",
+                        "on-tertiary-fixed-variant": "#584239",
+                        "on-tertiary-container": "#fffeff",
+                        "tertiary-fixed-dim": "#e0c0b4",
+                        "tertiary-container": "#8a7066",
+                        "surface-container-highest": "#f5ded7",
+                        "surface-container-low": "#fff1ed",
+                        "on-primary-fixed-variant": "#862300",
+                        "surface-container-high": "#fbe3dd",
+                        "primary-fixed-dim": "#ffb59f",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fff8f6",
+                        "outline-variant": "#e0c0b7",
+                        "on-surface": "#251915",
+                        "surface-variant": "#f5ded7",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "primary": "#a73610",
+                        "surface-tint": "#a93812",
+                        "secondary-container": "#e6e2dd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "title-md": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl shadow-sm h-16 flex items-center justify-between px-container-margin">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Live</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant active:scale-95 transition-transform" data-icon="notifications">notifications</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-24 px-container-margin max-w-lg mx-auto">
+<!-- Step Challenge Activity Card -->
+<section class="bg-surface-container-lowest rounded-[32px] p-8 shadow-[0_4px_20px_rgba(45,27,20,0.08)] mb-8">
+<div class="flex flex-col items-center">
+<h2 class="font-title-md text-title-md text-on-surface-variant mb-6">Step Challenge</h2>
+<!-- Segmented Control -->
+<div class="flex bg-surface-container-high p-1 rounded-full w-full max-w-[240px] mb-10">
+<button class="flex-1 py-2 rounded-full font-label-sm text-label-sm transition-all duration-300 bg-primary-container text-on-primary-container shadow-sm" id="btn-you" onclick="toggleView('you')">
+                        You
+                    </button>
+<button class="flex-1 py-2 rounded-full font-label-sm text-label-sm transition-all duration-300 text-on-surface-variant" id="btn-squad" onclick="toggleView('squad')">
+                        Squad
+                    </button>
+</div>
+<!-- Circular Progress (You View) -->
+<div class="relative flex items-center justify-center animate-in fade-in duration-500" id="view-you">
+<svg class="w-64 h-64 transform -rotate-90">
+<!-- Background Circle -->
+<circle class="text-surface-container-highest" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="12"></circle>
+<!-- Progress Circle -->
+<circle class="text-primary-container step-progress-ring" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-linecap="round" stroke-width="12" style="stroke-dasharray: 691.15; stroke-dashoffset: 108.6;"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-on-background">8,432</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mt-1">/ 10,000 steps</span>
+</div>
+</div>
+<!-- Squad View (Hidden by default) -->
+<div class="hidden w-full space-y-4 animate-in fade-in duration-500" id="view-squad">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white" data-alt="A close-up professional headshot of a person with a warm, friendly smile, set against a soft, blurred studio background. The lighting is bright and airy, reflecting a professional and connected office atmosphere. The color scheme is consistent with a warm light-mode UI, featuring soft earthy tones and a clean, high-end feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbGql04WNvuHceQUJrMFlBGpuKyZPxU5uQoRrjOtwKO8LqdkBwa5L_RgNsrHVloJEJkl4DJTiEHA8fF014GU6m0TvPx_IyowxLR6Z94CvRioVurGsAbuA5pWaPnXUZxVmjs6ZlTvQIuURb5odTqSqcO-eDXce3QGxZbgT7M6R-6fJdYAnnMiGbH8M07BBLSo-C-l9WAxgM99bUEPAN6s1uieyq_lHSY_0ngz4SbyIQi3Z91ktTE7H-OGxiIveQs5wMG8nObn_NBo_t">
+<span class="font-body-md text-body-md font-semibold">You</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">8,432</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl opacity-80">
+<div class="flex items-center gap-3">
+<img alt="Avatar" class="w-10 h-10 rounded-full border-2 border-white" data-alt="A portrait of a cheerful teammate in a cozy, sun-drenched modern workspace. The person is looking off-camera with a confident and engaged expression. The environment is clean and minimalist, with soft wooden textures and natural plants, reinforcing the professional warmth and communal serenity of the Sowaka brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWFJJ_7nWWijiB07TV8DXxfdqpFP7CSbN6NCWP6Uaed0a50mE-GUtcIeDwHeA2PczgauyLPZEVeh8Xju4RRt-n9PZTtF2rmRxHJiayA13fYg_Eh9nvLjxy1QVdHfHnURMw-Rdb4ADjSwQ1Yl3y1o5gRjd0QoFH8ZNQW-vaCPs4lztOtriLrzjUvJkDJhSFyL5mNkvq7eQ1R0081_fDWyVySd0FNrzC1NQQuT_bovopqvpcDMcZPKVnXXVakDcTUXIe5msYrLDi_srp">
+<span class="font-body-md text-body-md font-semibold">Sarah</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">7,210</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-2xl opacity-60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-white font-bold">M</div>
+<span class="font-body-md text-body-md font-semibold">Mike</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5,840</span>
+</div>
+</div>
+<!-- Quick Stats Footer -->
+<div class="mt-10 flex gap-12 text-center">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Distance</p>
+<p class="font-title-md text-title-md text-on-background">5.8 km</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Calories</p>
+<p class="font-title-md text-title-md text-on-background">320 kcal</p>
+</div>
+</div><div class="mt-8 flex flex-col items-center w-full">
+<div class="mb-6 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Ranking</p>
+<p class="font-title-md text-title-md text-on-background">Rank 12th of 48</p>
+</div>
+<button class="w-full max-w-[240px] bg-primary text-on-primary py-3 rounded-full font-label-sm text-label-sm shadow-sm active:scale-95 transition-transform">
+        View Leaderboard
+    </button>
+</div>
+</div>
+</section>
+<!-- Upcoming Section -->
+</main>
+<!-- FAB: Contextual Global Action -->
+<div class="fixed bottom-24 right-6 z-40">
+<button class="w-14 h-14 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(200,78,39,0.15)] active:scale-90 transition-transform hover:opacity-90">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface/80 dark:bg-surface/80 backdrop-blur-xl z-50 rounded-t-xl shadow-[0_-4px_20px_rgba(45,27,20,0.08)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors p-2" href="#">
+<span class="material-symbols-outlined" data-icon="dynamic_feed">dynamic_feed</span>
+<span class="font-label-sm text-label-sm mt-1">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors p-2" href="#">
+<span class="material-symbols-outlined" data-icon="hail">hail</span>
+<span class="font-label-sm text-label-sm mt-1">Onboarding</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors p-2" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm mt-1">Growth</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1.5 shadow-[0_8px_24px_rgba(200,78,39,0.15)] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sensors" style="font-variation-settings: 'FILL' 1;">sensors</span>
+<span class="font-label-sm text-label-sm mt-0.5">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors p-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-1">My Desk</span>
+</a>
+</nav>
+<script>
+        function toggleView(view) {
+            const btnYou = document.getElementById('btn-you');
+            const btnSquad = document.getElementById('btn-squad');
+            const viewYou = document.getElementById('view-you');
+            const viewSquad = document.getElementById('view-squad');
+
+            if (view === 'you') {
+                btnYou.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                btnYou.classList.remove('text-on-surface-variant');
+                btnSquad.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                btnSquad.classList.add('text-on-surface-variant');
+                
+                viewYou.classList.remove('hidden');
+                viewSquad.classList.add('hidden');
+            } else {
+                btnSquad.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                btnSquad.classList.remove('text-on-surface-variant');
+                btnYou.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+                btnYou.classList.add('text-on-surface-variant');
+                
+                viewSquad.classList.remove('hidden');
+                viewYou.classList.add('hidden');
+            }
+        }
+
+        // Simple interactive hover effect for the ring
+        const ring = document.querySelector('.step-progress-ring');
+        if (ring) {
+            ring.addEventListener('mouseenter', () => {
+                ring.style.strokeWidth = '16px';
+            });
+            ring.addEventListener('mouseleave', () => {
+                ring.style.strokeWidth = '12px';
+            });
+        }
+    </script>
+
+
+</body></html>

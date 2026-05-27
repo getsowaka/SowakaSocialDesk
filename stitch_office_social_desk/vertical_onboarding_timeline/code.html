@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sowaka Onboarding Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1c1c19",
+                        "surface": "#fff8f6",
+                        "secondary-container": "#e6e2dd",
+                        "outline": "#8c716a",
+                        "inverse-primary": "#ffb59f",
+                        "secondary-fixed": "#e6e2dd",
+                        "tertiary-fixed": "#fddbd0",
+                        "surface-container": "#ffe9e4",
+                        "surface-dim": "#ecd5cf",
+                        "on-surface-variant": "#58423b",
+                        "outline-variant": "#e0c0b7",
+                        "surface-tint": "#a93812",
+                        "primary-container": "#c84e27",
+                        "surface-container-low": "#fff1ed",
+                        "surface-container-high": "#fbe3dd",
+                        "on-primary-container": "#fffdff",
+                        "on-tertiary-fixed-variant": "#584239",
+                        "on-background": "#251915",
+                        "secondary-fixed-dim": "#c9c6c1",
+                        "primary-fixed-dim": "#ffb59f",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#ffede8",
+                        "on-primary-fixed": "#3a0a00",
+                        "surface-variant": "#f5ded7",
+                        "tertiary": "#70584f",
+                        "primary": "#a73610",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#e0c0b4",
+                        "background": "#fff8f6",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#3b2d29",
+                        "surface-bright": "#fff8f6",
+                        "on-secondary-container": "#666460",
+                        "tertiary-container": "#8a7066",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#862300",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#251915",
+                        "secondary": "#605e5b",
+                        "on-tertiary-container": "#fffeff",
+                        "primary-fixed": "#ffdbd1",
+                        "on-secondary-fixed-variant": "#484743",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#291710",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#f5ded7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "gutter": "12px",
+                        "xl": "32px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Manrope"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-lg": ["Manrope"],
+                        "title-md": ["Manrope"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Manrope"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(224, 192, 183, 0.3);
+        }
+        body {
+            background-color: #fff8f6;
+            color: #251915;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .timeline-line {
+            background: #e0c0b7;
+            width: 2px;
+            position: absolute;
+            left: 23px;
+            top: 24px;
+            bottom: -24px;
+        }
+        .timeline-node {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e0c0b7;
+            position: relative;
+            z-index: 10;
+        }
+        .timeline-node.active {
+            background: #a73610;
+            box-shadow: 0 0 0 4px rgba(167, 54, 16, 0.2);
+        }
+        .timeline-node.done {
+            background: #a73610;
+        }
+        .active-task-card {
+            border: 2px solid #a73610;
+            box-shadow: 0 8px 24px rgba(167, 54, 16, 0.1);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin py-sm bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Employee Profile Picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI9fuOAdIKqed_SuP1edQhQYUHUFsxzrY77L-k9YRWzv9OAmWpK2WBnc3OTdbTu1JFTm9-VmRyH9Cdlu4PN63ar2Bt0abQLA0wfzHtmbNKImrDZpU4vM7pQt3cUWRDhjnJZl68RlXxWFjY5Vf5eJr0TMnDbyac0vy52xT_MTbUuVsPSpLsUALntTxOk3S4VJeshd0kZGL8uR06-b5osIrKhZIa_HdyHKmhBU65jxQt5z7YYCduOg4HoEQ0GUVIB6wXAqj3X_JFTYJF"/>
+</div>
+<h1 class="font-display-lg text-[24px] text-primary dark:text-primary-fixed-dim tracking-tight">Sowaka</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="pt-24 px-container-margin max-w-2xl mx-auto">
+<!-- Progress Header -->
+<section class="mb-lg">
+<div class="flex justify-between items-end mb-sm">
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-1 text-xs">Onboarding Journey</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">Day 12 of 90</h2>
+</div>
+<p class="font-title-md text-primary">27% Complete</p>
+</div>
+<div class="w-full h-3 bg-outline-variant/30 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000 ease-out" style="width: 27%;"></div>
+</div>
+</section>
+<!-- Vertical Timeline Journey -->
+<div class="relative space-y-lg pb-10">
+<!-- Week 1: Complete -->
+<div class="relative pl-12">
+<div class="timeline-line"></div>
+<div class="absolute left-0 top-1 flex flex-col items-center">
+<div class="timeline-node done flex items-center justify-center" style="width: 24px; height: 24px; left: 12px;">
+<span class="material-symbols-outlined text-[14px] text-white" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+</div>
+<div class="mb-2 flex items-center justify-between">
+<h3 class="font-title-md text-primary">Week 1: Settling In</h3>
+<span class="text-[11px] font-bold text-on-surface-variant/60 uppercase tracking-widest">Completed</span>
+</div>
+<div class="space-y-sm">
+<div class="glass-card rounded-xl p-md flex items-center gap-md opacity-70">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface font-medium">Document submit</span>
+</div>
+<div class="glass-card rounded-xl p-md flex items-center gap-md opacity-70">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface font-medium">Meet your manager</span>
+</div>
+<div class="glass-card rounded-xl p-md flex items-center gap-md opacity-70">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-on-surface font-medium">Meet your buddy</span>
+</div>
+</div>
+</div>
+<!-- Week 2: Active -->
+<div class="relative pl-12">
+<div class="timeline-line"></div>
+<div class="absolute left-0 top-1 flex flex-col items-center">
+<div class="timeline-node active" style="width: 24px; height: 24px; left: 12px;"></div>
+</div>
+<div class="mb-2 flex items-center justify-between">
+<h3 class="font-title-md text-on-background">Week 2: Culture &amp; Context</h3>
+<span class="text-[11px] font-bold text-primary uppercase tracking-widest animate-pulse">In Progress</span>
+</div>
+<div class="space-y-sm">
+<!-- Expanded/Active Task -->
+<div class="glass-card active-task-card rounded-2xl p-lg transition-transform scale-[1.02]">
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 bg-primary-fixed rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-title-md text-on-surface">Meet other TLs</h4>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-1 rounded-full font-bold uppercase">Active</span>
+</div>
+<p class="text-sm text-on-surface-variant mt-1 leading-relaxed">Schedule a quick 15-min intro with leaders from Sales, Design, and Product.</p>
+<div class="mt-md flex gap-sm">
+<button class="px-md py-1.5 bg-primary text-white text-xs font-bold rounded-full">Schedule Now</button>
+<button class="px-md py-1.5 border border-outline-variant text-on-surface-variant text-xs font-bold rounded-full">Mark Done</button>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant/30">pending</span>
+<span class="text-on-surface-variant font-medium">Read about the company</span>
+</div>
+</div>
+</div>
+<!-- Week 3: Empty/Gap -->
+<div class="relative pl-12 py-2">
+<div class="timeline-line"></div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2">
+<div class="timeline-node" style="width: 16px; height: 16px; left: 16px;"></div>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-on-surface-variant/50">Week 3</h3>
+<p class="text-xs text-on-surface-variant/40 italic">Focus on your core training this week. No specific onboarding tasks.</p>
+</div>
+</div>
+<!-- Week 4: Upcoming -->
+<div class="relative pl-12">
+<div class="timeline-line"></div>
+<div class="absolute left-0 top-1">
+<div class="timeline-node" style="width: 20px; height: 20px; left: 14px;"></div>
+</div>
+<div class="mb-2">
+<h3 class="font-title-md text-on-surface-variant">Week 4: Deeper Dive</h3>
+</div>
+<div class="space-y-sm">
+<div class="glass-card rounded-xl p-md flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant/30">lock</span>
+<span class="text-on-surface-variant font-medium">Company values &amp; story</span>
+</div>
+<div class="glass-card rounded-xl p-md flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant/30">lock</span>
+<span class="text-on-surface-variant font-medium">Meet the Founders</span>
+</div>
+</div>
+</div>
+<!-- Month 2 & 3: Collapsed/Future -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-1">
+<div class="timeline-node" style="width: 20px; height: 20px; left: 14px;"></div>
+</div>
+<div class="mb-2">
+<h3 class="font-title-md text-on-surface-variant">Months 2 &amp; 3: Integration</h3>
+</div>
+<div class="space-y-sm">
+<div class="glass-card rounded-xl p-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant/30">event</span>
+<span class="text-on-surface-variant font-medium text-sm">Monthly HR 1:1, KRA Allocation...</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Supportive Info Card -->
+<div class="mt-lg p-lg bg-inverse-surface rounded-[32px] text-inverse-on-surface relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-title-md mb-xs">Professional Warmth</h4>
+<p class="text-sm opacity-80 mb-md">Your transition matters to us. Sarah, your buddy, is available to chat if you have any questions about these tasks.</p>
+<button class="bg-primary text-white px-lg py-sm rounded-full font-label-sm shadow-lg">Chat with Buddy</button>
+</div>
+<!-- Abstract Background Shape -->
+<div class="absolute -right-8 -bottom-8 w-40 h-40 bg-primary-container/20 rounded-full blur-3xl"></div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-24 right-container-margin w-14 h-14 bg-primary text-white rounded-full shadow-[0_8px_24px_rgba(167,54,16,0.4)] flex items-center justify-center z-50 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-xs pb-safe px-container-margin bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-8px_24px_rgba(200,78,39,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all py-2" href="#">
+<span class="material-symbols-outlined">dynamic_feed</span>
+<span class="font-label-sm text-[10px]">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed/30 rounded-full px-4 py-2 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>hail</span>
+<span class="font-label-sm text-[10px]">Onboarding</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all py-2" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-sm text-[10px]">Growth</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all py-2" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-label-sm text-[10px]">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all py-2" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-label-sm text-[10px]">Desk</span>
+</a>
+</nav>
+</body></html>

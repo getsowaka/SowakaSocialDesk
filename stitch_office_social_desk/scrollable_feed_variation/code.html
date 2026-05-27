@@ -1,0 +1,337 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sowaka - Feed</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#e6e2dd",
+                    "secondary": "#605e5b",
+                    "tertiary-container": "#8a7066",
+                    "on-primary-fixed": "#3a0a00",
+                    "on-tertiary-fixed": "#291710",
+                    "on-primary-fixed-variant": "#862300",
+                    "on-background": "#251915",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#fff8f6",
+                    "primary-fixed-dim": "#ffb59f",
+                    "surface-dim": "#ecd5cf",
+                    "outline": "#8c716a",
+                    "on-secondary-fixed": "#1c1c19",
+                    "surface-container-high": "#fbe3dd",
+                    "tertiary-fixed-dim": "#e0c0b4",
+                    "inverse-on-surface": "#ffede8",
+                    "background": "#fff8f6",
+                    "on-secondary-container": "#666460",
+                    "secondary-fixed-dim": "#c9c6c1",
+                    "on-surface": "#251915",
+                    "inverse-surface": "#3b2d29",
+                    "on-secondary-fixed-variant": "#484743",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#fffdff",
+                    "secondary-fixed": "#e6e2dd",
+                    "outline-variant": "#e0c0b7",
+                    "surface-tint": "#a93812",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#f5ded7",
+                    "surface-container": "#ffe9e4",
+                    "tertiary-fixed": "#fddbd0",
+                    "on-surface-variant": "#58423b",
+                    "primary": "#a73610",
+                    "surface-container-low": "#fff1ed",
+                    "on-tertiary-fixed-variant": "#584239",
+                    "on-tertiary-container": "#fffeff",
+                    "tertiary": "#70584f",
+                    "surface": "#fff8f6",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#ffb59f",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#f5ded7",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#ffdbd1",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#c84e27"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "container-margin": "20px",
+                    "xs": "4px",
+                    "unit": "4px",
+                    "md": "16px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "title-md": ["Manrope"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .feed-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .feed-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .card-shadow {
+            shadow: 0 4px 20px rgba(45, 27, 20, 0.08);
+        }
+        .fab-glow {
+            box-shadow: 0 8px 24px rgba(200, 78, 39, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl">
+<div class="flex justify-between items-center px-container-margin py-md w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a young woman with a warm, friendly expression, set against a soft-focus office background with warm lighting. The aesthetic is clean and modern, following a professional yet empathetic light-mode design language with soft shadows and natural tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrL81ux9jNmM6PhRflppYMH1eZpKd6FBAr0SfsvEnEX4jQoXYVxK_67_R1xtUQXTZ3FfBbijJoqyG55e_fIrfFgQPtoihp9LJhzrsHkZ4GeJdb3xQqpfyRleUauItYs1PVv1dzDPXMfHVALI1QrLPfC74q6L8iVafNd9xPEMWBOqcTx1qQBdgAhjZCZMOuX7TG-HmpnhXdni0l09Cd8fpLZkBA9MjTZ_NM1J2stgA7IBP9y8lGkXEG8JjEz2vegeVcRYpXQ1j2lJx2">
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim">Sowaka</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-32 px-container-margin max-w-2xl mx-auto feed-scroll overflow-y-auto min-h-screen">
+<div class="space-y-lg">
+<!-- Card 1: CEO Message -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(45,27,20,0.08)] transition-transform active:scale-[0.99]">
+<div class="relative aspect-video">
+<img class="w-full h-full object-cover" data-alt="A thoughtful portrait of an executive male in his 40s, Vikram, looking towards the light in a modern architectural space. The image is bathed in soft, warm sunrise light, conveying a sense of leadership, empathy, and collective growth. The palette uses rich creams, deep browns, and warm terracotta tones to evoke professional warmth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKEp115a2MnHLij3EGdYaNRQG3wG-YJfnvwNMlbE2lxQ7P2jf4V14K0pDVxJZ7ZvgtaIIR-5eRYNMB7bc0S3hl_gGEyArIDBargBgHRKGFlKGrmI0mW02FdvKMXiXsGeC16OyJpjweTYFLQV0XSgd590ZhDc7IJ7CQWI5vAIa0og_TQXJzCh84AUKdSYQhlWlJO6yY1dFBHisg7g18w-vt0iUFzC0lIzonllb2TuHyaTki9k0pboQS2sYsuH_qHwbBPM2ju98LkWdz">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-lg">
+<div class="flex items-center gap-md">
+<button class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: &quot;FILL&quot; 1;">play_arrow</span>
+</button>
+<span class="text-white font-title-md text-title-md">Message from Vikram</span>
+</div>
+</div>
+</div>
+<div class="p-lg">
+<h2 class="font-title-md text-title-md text-on-surface mb-xs">Navigating our path to collective growth</h2>
+<p class="text-body-md text-on-surface-variant">Sharing some thoughts on how we scale our culture alongside our business...</p>
+<div class="mt-lg flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-secondary-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-tertiary-container"></div>
+<span class="ml-4 text-label-sm text-secondary font-label-sm">+124 others liked</span>
+</div>
+<div class="flex gap-md">
+<button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="favorite">favorite</span></button>
+<button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span></button>
+<button class="text-secondary hover:text-primary transition-colors"></button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2: Poll -->
+<article class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_rgba(45,27,20,0.08)]">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<span class="px-sm py-xs bg-primary-fixed text-on-primary-fixed-variant rounded-full text-label-sm font-label-sm uppercase tracking-wider">Poll</span>
+<span class="text-label-sm text-secondary">Closing in 2 days</span>
+</div>
+<button class="text-secondary"><span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface mb-lg">Which offsite location do you prefer?</h2>
+<div class="space-y-md">
+<button class="w-full flex items-center justify-between p-lg rounded-xl border-2 border-outline-variant hover:border-primary transition-all group">
+<span class="font-body-lg text-body-lg group-hover:text-primary">Mountain Retreat</span>
+<span class="text-label-sm text-secondary">42%</span>
+</button>
+<button class="w-full flex items-center justify-between p-lg rounded-xl border-2 border-outline-variant hover:border-primary transition-all group">
+<span class="font-body-lg text-body-lg group-hover:text-primary">Beach Workshop</span>
+<span class="text-label-sm text-secondary">58%</span>
+</button>
+</div>
+</article>
+<!-- Card 3: HR Announcement -->
+
+<!-- Card 4: Active Challenge -->
+<article class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_rgba(45,27,20,0.08)]">
+<div class="flex justify-between items-start mb-lg">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="directions_walk">directions_walk</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">30-Day Step Challenge</h2>
+<p class="text-label-sm text-secondary">84 colleagues joined</p>
+</div>
+</div>
+<button class="bg-primary text-white px-lg py-sm rounded-full font-label-sm text-label-sm hover:opacity-90 active:scale-95 transition-all">Join</button>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 mb-sm">
+<div class="bg-primary h-2 rounded-full" style="width: 45%;"></div>
+</div>
+<div class="flex justify-between text-label-sm text-secondary">
+<span class="">Day 12 of 30</span>
+<span class="">45% Complete</span>
+</div>
+</article>
+<!-- Card 5: Team Photos -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(45,27,20,0.08)]">
+<div class="p-lg flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A small avatar image of a cheerful man in a creative workspace, part of a team culture UI. The lighting is soft and natural, emphasizing a collaborative and warm environment typical of modern tech startups." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAisUmYBrw87hTZS9vPvsxO8S0WW2Hc4CKjqmmDNuqcSobl_SZGr40q4Dea8xKyFaYQ2VcZ2vs8LoQy14pZu5lOta6mnBFVUnUAvffHDpSe6BQ5HeRr2Kgk-s6lJLdJHyqnM4p9zgVN5KIfSCHmb98zdq62SvP8q26NHLBQYGLuP45oZFiEctDYFFby5rYI8jqmiTUlLzM0i3W-Cae5316BUkCqI7Z346XiOR3pTM4u6QWtkIg8lLYXyUDMouW00G4UXCgObYWZINRO">
+</div>
+<div>
+<span class="block font-title-md text-title-md leading-none">Culture Club</span>
+<span class="text-label-sm text-secondary">2 hours ago</span>
+</div>
+</div>
+<button class="text-secondary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+<div class="px-lg pb-sm">
+<p class="text-body-md text-on-surface-variant">Friday Feast Memories! Great food, better company. Can't wait for the next one. 🍕✨</p>
+</div>
+<div class="grid grid-cols-2 gap-xs p-xs">
+<img class="aspect-square object-cover rounded-lg w-full" data-alt="A candid, high-quality photograph of a diverse group of coworkers laughing together around a table filled with gourmet pizza and salads. The room is a bright, industrial-style loft with hanging plants and warm string lights. The image feels authentic, warm, and communal, perfectly matching the Professional Warmth aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgySmK71LAZTVkgCl31lTAL6QTqWls1X165qWLdeUtBHQ0_Yw0yAkV0LwMQ4BmYZ9Rjdnxq0SqzOdMYVFMD9JzXw2xE1abOn1nJuLMzNXO_jpg1Y-HyMGCYonyDOo56Dfqm3feZJSaDmkdSBDi5XRpzOPJMwU3WpriGK-IgMAS09rTUVOUpx580Bo6M0flSpkkH9PF1QmAGKyyqz7nqNh7gAL0cfFctTiDPNc7bXvsqyNAZmJz8_eXzHlCslWi0o9M9Xvpv6i-lAYi">
+<div class="grid grid-rows-2 gap-xs">
+<img class="h-full w-full object-cover rounded-lg" data-alt="Close-up of three colleagues clinking glasses of iced tea in a sunlit cafeteria. The focus is on the joyful interaction and the vibrant, healthy food on the table. Soft background blur enhances the tactile, cozy mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASxW3EzKlul4kNMjzV-faOnkwEhbxKKpvGdkyoJUKvXv2VmJ74OXGHdZwdAvTqhRoQaTDDYZgM0TGv57OICDKO257GUEZEbyU91i3-IvAq8slzLqu37ckTGPLG1dTyNvSj-58bH2ZRK9WXC8L_0Y0J3i0Gm8IA3NXHcPnIMoL1oyNsaTqiyv4dGPV8jIWGeeSNNyJfUa-ZyjABiLgrkV32zMHch7UzBNOlxjsbuSHlRG5t7HsZBg2YdODyvTb35VaMDQpZFm66LOZ9">
+<div class="relative h-full w-full">
+<img class="h-full w-full object-cover rounded-lg" data-alt="A wide shot of a cheerful team gathering in an open-plan office lounge, filled with warm afternoon sunlight. The design is minimalist yet cozy, with soft textiles and natural wood furniture. The group is engaged in casual conversation, reflecting a serene and connected workplace culture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp9emzRooV3XCzZOIi2LYDIaWwC-Ogke84cBvN2ePEYnfPsgyKMAc-JtuwuBGgXYw_dgPjR3j6_TfSAbwRm8E_b3JXCdqQqoxM2xNt8ZuvijWFXh_ZAPixmFoDSuh1TZf-E0hDDCXRItLzkTijCI2ggFeO2YgTHXZ8B2XOJGx9DU6JCELLSF7SlUbFTLjglOLhpibYBvcH50iy0PSNLRfdeADxleIq80dm2tX83xeLhSRzVrHTcEBzZdI3XOZZbgL5GdWWtaJjB7dN">
+<div class="absolute inset-0 bg-black/40 rounded-lg flex items-center justify-center text-white font-title-md">+12</div>
+</div>
+</div>
+</div>
+<div class="p-lg flex gap-lg">
+<button class="flex items-center gap-xs text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="favorite">favorite</span> <span class="text-label-sm">48</span></button>
+<button class="flex items-center gap-xs text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span> <span class="text-label-sm">6</span></button>
+<button class="flex items-center gap-xs text-secondary hover:text-primary transition-colors ml-auto"><span class="material-symbols-outlined" data-icon="share">share</span></button>
+</div>
+</article>
+<!-- Card 6: Tournament -->
+<article class="bg-surface-container-highest rounded-xl p-lg shadow-[0_4px_20px_rgba(45,27,20,0.08)] border border-outline-variant">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-primary" data-icon="sports_tennis">sports_tennis</span>
+<span class="text-label-sm font-bold text-primary uppercase">Upcoming Event</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-md">TT Open Mumbai 2026</h2>
+<div class="space-y-sm mb-lg">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_month">calendar_month</span>
+<span class="text-body-md">March 15 - 18, 2026</span>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="text-body-md" data-location="Mumbai">Corporate Sports Center, Mumbai</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container border-2 border-surface-container-highest"></div>
+<div class="w-8 h-8 rounded-full bg-tertiary-container border-2 border-surface-container-highest"></div>
+<div class="w-8 h-8 rounded-full bg-primary-container border-2 border-surface-container-highest"></div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-xl py-md rounded-full font-title-md text-title-md shadow-[0_8px_24px_rgba(200,78,39,0.15)] hover:opacity-90 active:scale-95 transition-all">Register</button>
+</div>
+</article>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-xl rounded-t-xl shadow-[0_-4px_20px_rgba(45,27,20,0.08)]">
+<div class="max-w-7xl mx-auto flex justify-around items-center px-sm pb-lg pt-md">
+<!-- Feed (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold transition-all hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dynamic_feed" style="font-variation-settings: &quot;FILL&quot; 1;">dynamic_feed</span>
+<span class="font-label-sm text-label-sm mt-xs">Feed</span>
+</a>
+<!-- Onboarding -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-all hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="hail">hail</span>
+<span class="font-label-sm text-label-sm mt-xs">Onboarding</span>
+</a>
+<!-- Growth -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-all hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-sm text-label-sm mt-xs">Growth</span>
+</a>
+<!-- Live -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-all hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="font-label-sm text-label-sm mt-xs">Live</span>
+</a>
+<!-- My Desk -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim transition-all hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-label-sm mt-xs">My Desk</span>
+</a>
+</div>
+</nav>
+<!-- Floating Action Button -->
+<div class="fixed bottom-32 right-container-margin z-40">
+<button class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center fab-glow active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        // Micro-interaction: Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // Add active states to poll buttons
+        document.querySelectorAll('.group').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.group').forEach(b => {
+                    b.classList.remove('bg-primary-fixed', 'border-primary');
+                });
+                this.classList.add('bg-primary-fixed', 'border-primary');
+            });
+        });
+    </script>
+
+
+
+
+</body></html>
